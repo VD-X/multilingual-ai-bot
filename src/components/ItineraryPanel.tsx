@@ -75,6 +75,7 @@ const DayCard = ({ day, plan, colorClass }: { day: number; plan: DayPlan; colorC
     >
       {/* Day header */}
       <button
+        aria-label={open ? "Collapse details" : "Expand details"}
         className="w-full flex items-center gap-4 p-4 text-left hover:bg-gray-50/40 transition-colors"
         onClick={() => setOpen(!open)}
       >
@@ -268,6 +269,7 @@ export default function ItineraryPanel() {
           </p>
         </div>
         <button
+          aria-label="Clear itinerary"
           onClick={clearPlan}
           className="p-2 rounded-full hover:bg-red-50 text-muted-foreground hover:text-red-500 transition-colors"
           title="Clear itinerary"

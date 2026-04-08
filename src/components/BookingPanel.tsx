@@ -53,6 +53,7 @@ const LocationSection = ({
   return (
     <div className="border border-gray-100 rounded-2xl overflow-hidden bg-white/70">
       <button
+        aria-label={open ? "Collapse locations" : "Expand locations"}
         className="w-full flex items-center gap-3 p-3 hover:bg-gray-50/50 transition-colors"
         onClick={() => setOpen(!open)}
       >
@@ -199,6 +200,7 @@ export default function BookingPanel() {
             {liveCoords && (
               <div className="clay-card-lg rounded-[1.5rem] bg-white/80 backdrop-blur-md border border-primary/10 overflow-hidden">
                 <button
+                  aria-label={expandedSection._current === "nearby" ? "Collapse current location" : "Expand current location"}
                   className="w-full p-4 flex items-center gap-3 text-left"
                   onClick={() =>
                     setExpandedSection((prev) => ({
@@ -253,6 +255,7 @@ export default function BookingPanel() {
                       className="clay-card-lg rounded-[1.5rem] overflow-hidden bg-white/80 backdrop-blur-md border border-green-200/60 shadow-sm"
                     >
                       <button
+                        aria-label={expandedId === booking.id ? "Collapse booking details" : "Expand booking details"}
                         className="w-full p-4 flex items-center gap-3 text-left hover:bg-green-50/40 transition-colors"
                         onClick={() => setExpandedId(expandedId === booking.id ? null : booking.id)}
                       >
@@ -275,6 +278,7 @@ export default function BookingPanel() {
                           </div>
                         </div>
                         <button
+                          aria-label="Remove booking"
                           onClick={(e) => { e.stopPropagation(); removeBooking(booking.id); }}
                           className="p-2 rounded-full hover:bg-red-100 text-muted-foreground hover:text-red-500 transition-colors flex-shrink-0"
                         >
@@ -318,6 +322,7 @@ export default function BookingPanel() {
 
                             <div className="px-4 pb-4">
                               <button
+                                aria-label={expandedSection[booking.id] === "nearby_dropoff" ? "Collapse nearby places" : "Expand nearby places"}
                                 className="w-full flex items-center justify-between bg-primary/5 hover:bg-primary/10 border border-primary/20 rounded-2xl px-4 py-3 transition-colors"
                                 onClick={() => toggleSection(booking.id, "nearby_dropoff")}
                               >
