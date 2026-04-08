@@ -132,6 +132,7 @@ export const RideTrackingMap: React.FC<RideTrackingMapProps> = ({ startCoords, e
                 </div>
                 {routeLoaded && !isMoving && !arrived && (
                     <button
+                        aria-label="Start ride"
                         onClick={() => setIsMoving(true)}
                         className="bg-primary text-white px-3 py-1.5 rounded-full font-bold shadow-sm active:scale-95 transition-all pointer-events-auto"
                     >

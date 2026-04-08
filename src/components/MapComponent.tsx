@@ -85,6 +85,7 @@ export const MapComponent: React.FC<MapComponentProps> = ({ placeName, className
         <div className={`relative group ${className || 'h-64'} overflow-hidden rounded-xl border border-gray-200 shadow-sm z-0`}>
             <div ref={containerRef} style={{ height: '100%', width: '100%' }} />
             <button
+                aria-label="Get directions"
                 onClick={handleGetDirections}
                 className="absolute bottom-3 right-3 bg-white/95 backdrop-blur-sm hover:bg-white text-primary text-[10px] font-bold py-1.5 px-3 rounded-full shadow-lg border border-primary/20 flex items-center gap-1.5 transition-all active:scale-95 z-[1000]"
             >
