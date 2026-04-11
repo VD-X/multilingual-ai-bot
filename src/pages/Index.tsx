@@ -70,13 +70,21 @@ export default function Index() {
 
       {/* Tab navigation */}
       <nav className="px-4 md:px-8 py-4">
-        <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-none justify-center">
+        <div
+          className="flex gap-3 overflow-x-auto pb-2 scrollbar-none justify-center"
+          role="tablist"
+          aria-label="App features"
+        >
           {TABS.map((tab) => (
             <motion.button
               key={tab.id}
+              id={tab.id}
+              role="tab"
+              aria-selected={activeTab === tab.id}
+              aria-controls="main-panel"
               whileTap={{ scale: 0.95 }}
               onClick={() => handleTabChange(tab.id)}
-              className={`flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold whitespace-nowrap transition-all ${activeTab === tab.id
+              className={`flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold whitespace-nowrap transition-all focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:outline-none ${activeTab === tab.id
                 ? "clay-button bg-primary text-primary-foreground shadow-lg"
                 : "clay-card-sm text-muted-foreground hover:text-foreground hover:bg-white"
                 } ${tab.id === "emergency" && activeTab !== "emergency" ? "text-emergency" : ""}`}
@@ -89,7 +97,7 @@ export default function Index() {
       </nav>
 
       {/* Main content */}
-      <main className="flex-1 px-4 md:px-8 pb-8 overflow-hidden">
+      <main id="main-panel" role="tabpanel" aria-labelledby={activeTab} className="flex-1 px-4 md:px-8 pb-8 overflow-hidden">
         <div className={`clay-card-lg p-5 sm:p-8 bg-white/80 backdrop-blur-md rounded-[2.5rem] ${activeTab === "chat" ? "flex flex-col overflow-hidden" : "overflow-y-auto"}`} style={{ height: "calc(100vh - 200px)" }}>
           <AnimatePresence mode="wait">
             <motion.div

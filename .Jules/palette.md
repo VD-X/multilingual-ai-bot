@@ -1,0 +1,3 @@
+## 2024-05-23 - Custom Tab Navigation Accessibility
+**Learning:** When using custom `div` and `button` elements to create a tab navigation pattern (instead of semantic HTML or a pre-built accessible component), it's crucial to manually wire up ARIA attributes like `role="tablist"`, `role="tab"`, and `role="tabpanel"`. A common oversight is referencing an ID in `aria-labelledby` on the tabpanel that isn't actually defined on the corresponding tab button.
+**Action:** When implementing custom tab patterns, always ensure the tab buttons have an explicitly defined `id` attribute that matches the `aria-labelledby` attribute on the corresponding tab panel. Also, don't forget explicit focus states (`focus-visible:ring-2`, etc.) for keyboard users.
