@@ -275,6 +275,7 @@ export default function BookingPanel() {
                           </div>
                         </div>
                         <button
+                          aria-label="Remove booking"
                           onClick={(e) => { e.stopPropagation(); removeBooking(booking.id); }}
                           className="p-2 rounded-full hover:bg-red-100 text-muted-foreground hover:text-red-500 transition-colors flex-shrink-0"
                         >
