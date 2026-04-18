@@ -442,6 +442,8 @@ export default function ChatInterface() {
   }, []);
 
   const clearChat = async () => {
+    if (!window.confirm("Are you sure you want to clear your chat history, itinerary, and bookings?")) return;
+
     // 1. Perform a "Global Reset" of all trip-related persistence
     localStorage.removeItem("chat_history");
     localStorage.removeItem("current_itinerary");
