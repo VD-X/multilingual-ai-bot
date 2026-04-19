@@ -19,8 +19,9 @@ const ImageLightbox = ({ url, onClose }: { url: string; onClose: () => void }) =
       className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-md flex items-center justify-center p-4 md:p-12 cursor-zoom-out"
     >
       <motion.button
-        className="absolute top-6 right-6 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+        className="absolute top-6 right-6 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors focus-visible:ring-2 focus-visible:outline-none"
         onClick={onClose}
+        aria-label="Close image lightbox"
       >
         <X className="w-6 h-6" />
       </motion.button>
@@ -305,13 +306,15 @@ const RecommendationCard = ({
               <div className="absolute inset-0 flex items-center justify-between px-1 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
                 <button
                   onClick={prevImg}
-                  className="p-1 rounded-full bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 pointer-events-auto"
+                  className="p-1 rounded-full bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 pointer-events-auto focus-visible:ring-2 focus-visible:outline-none"
+                  aria-label="Previous image"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button
                   onClick={nextImg}
-                  className="p-1 rounded-full bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 pointer-events-auto"
+                  className="p-1 rounded-full bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 pointer-events-auto focus-visible:ring-2 focus-visible:outline-none"
+                  aria-label="Next image"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -794,8 +797,10 @@ export default function ChatInterface() {
         <div className="clay-card p-2 rounded-full flex items-center gap-3 bg-white/80 backdrop-blur-md border border-white/60">
           <button
             onClick={toggleRecording}
-            className={`p-3 rounded-full transition-all ${isRecording ? "bg-destructive text-destructive-foreground animate-pulse-soft shadow-lg shadow-destructive/30" : "bg-white text-muted-foreground hover:bg-gray-50 hover:text-foreground clay-inset"}`}
+            className={`p-3 rounded-full transition-all focus-visible:ring-2 focus-visible:outline-none ${isRecording ? "bg-destructive text-destructive-foreground animate-pulse-soft shadow-lg shadow-destructive/30" : "bg-white text-muted-foreground hover:bg-gray-50 hover:text-foreground clay-inset"}`}
             title={isRecording ? "Stop recording" : "Start Voice Transcription"}
+            aria-label={isRecording ? "Stop recording voice message" : "Start recording voice message"}
+            aria-pressed={isRecording}
           >
             {isRecording ? <MicOff className="w-5 h-5" /> : <Mic className="w-5 h-5" />}
           </button>
@@ -804,12 +809,14 @@ export default function ChatInterface() {
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleSendMessage()}
             placeholder="Type your message or tap the mic..."
-            className="flex-1 bg-transparent text-[15px] font-medium text-foreground placeholder:text-muted-foreground/70 outline-none px-2"
+            aria-label="Message text"
+            className="flex-1 bg-transparent text-[15px] font-medium text-foreground placeholder:text-muted-foreground/70 outline-none px-2 focus-visible:ring-2 focus-visible:rounded-md focus-visible:ring-primary/50"
           />
           <button
             onClick={handleSendMessage}
             disabled={!input.trim()}
-            className="clay-button p-3 rounded-full disabled:opacity-40 disabled:shadow-none disabled:transform-none shadow-md shadow-primary/20"
+            aria-label="Send message"
+            className="clay-button p-3 rounded-full disabled:opacity-40 disabled:shadow-none disabled:transform-none shadow-md shadow-primary/20 focus-visible:ring-2 focus-visible:outline-none"
           >
             <Send className="w-5 h-5 ml-0.5" />
           </button>
