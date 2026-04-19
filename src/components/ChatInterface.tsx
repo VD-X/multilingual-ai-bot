@@ -804,11 +804,13 @@ export default function ChatInterface() {
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleSendMessage()}
             placeholder="Type your message or tap the mic..."
+            aria-label="Type your message"
             className="flex-1 bg-transparent text-[15px] font-medium text-foreground placeholder:text-muted-foreground/70 outline-none px-2"
           />
           <button
             onClick={handleSendMessage}
             disabled={!input.trim()}
+            aria-label="Send message"
             className="clay-button p-3 rounded-full disabled:opacity-40 disabled:shadow-none disabled:transform-none shadow-md shadow-primary/20"
           >
             <Send className="w-5 h-5 ml-0.5" />
