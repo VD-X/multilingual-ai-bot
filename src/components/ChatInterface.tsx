@@ -667,6 +667,7 @@ export default function ChatInterface() {
           {/* Clear Chat button */}
           <button
             onClick={clearChat}
+            aria-label="Clear chat history"
             className="p-2.5 rounded-2xl clay-card-sm flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-red-500 hover:bg-red-50 transition-all"
             title="Clear chat history"
           >
@@ -677,6 +678,9 @@ export default function ChatInterface() {
           <div className="relative">
             <button
               onClick={() => setShowLangPicker(!showLangPicker)}
+              aria-label="Select language"
+              aria-expanded={showLangPicker}
+              aria-haspopup="listbox"
               className="clay-card-sm px-4 py-2.5 rounded-2xl flex items-center gap-2 text-sm font-medium hover:shadow-lg hover:bg-white transition-all cursor-pointer"
             >
               <Globe className="w-4 h-4 text-muted-foreground" />
@@ -688,11 +692,15 @@ export default function ChatInterface() {
                   initial={{ opacity: 0, y: -8, scale: 0.95 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -8, scale: 0.95 }}
+                  role="listbox"
+                  aria-label="Language options"
                   className="absolute right-0 top-full mt-2 clay-card-lg p-2 z-50 w-56 max-h-64 overflow-y-auto"
                 >
                   {LANGUAGES.map((l) => (
                     <button
                       key={l.code}
+                      role="option"
+                      aria-selected={l.code === lang}
                       onClick={() => { setLang(l.code); setShowLangPicker(false); }}
                       className={`w-full text-left px-3 py-2 rounded-lg text-sm flex items-center gap-2 transition-colors ${l.code === lang ? "bg-primary/10 text-primary font-medium" : "hover:bg-muted text-foreground"}`}
                     >
@@ -794,6 +802,8 @@ export default function ChatInterface() {
         <div className="clay-card p-2 rounded-full flex items-center gap-3 bg-white/80 backdrop-blur-md border border-white/60">
           <button
             onClick={toggleRecording}
+            aria-label={isRecording ? "Stop recording" : "Start Voice Transcription"}
+            aria-pressed={isRecording}
             className={`p-3 rounded-full transition-all ${isRecording ? "bg-destructive text-destructive-foreground animate-pulse-soft shadow-lg shadow-destructive/30" : "bg-white text-muted-foreground hover:bg-gray-50 hover:text-foreground clay-inset"}`}
             title={isRecording ? "Stop recording" : "Start Voice Transcription"}
           >
@@ -804,11 +814,13 @@ export default function ChatInterface() {
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleSendMessage()}
             placeholder="Type your message or tap the mic..."
+            aria-label="Message input"
             className="flex-1 bg-transparent text-[15px] font-medium text-foreground placeholder:text-muted-foreground/70 outline-none px-2"
           />
           <button
             onClick={handleSendMessage}
             disabled={!input.trim()}
+            aria-label="Send message"
             className="clay-button p-3 rounded-full disabled:opacity-40 disabled:shadow-none disabled:transform-none shadow-md shadow-primary/20"
           >
             <Send className="w-5 h-5 ml-0.5" />
