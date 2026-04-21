@@ -19,6 +19,7 @@ const ImageLightbox = ({ url, onClose }: { url: string; onClose: () => void }) =
       className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-md flex items-center justify-center p-4 md:p-12 cursor-zoom-out"
     >
       <motion.button
+        aria-label="Close image"
         className="absolute top-6 right-6 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
         onClick={onClose}
       >
@@ -304,12 +305,14 @@ const RecommendationCard = ({
             {!showMap && images.length > 1 && (
               <div className="absolute inset-0 flex items-center justify-between px-1 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
                 <button
+                  aria-label="Previous image"
                   onClick={prevImg}
                   className="p-1 rounded-full bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 pointer-events-auto"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button
+                  aria-label="Next image"
                   onClick={nextImg}
                   className="p-1 rounded-full bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 pointer-events-auto"
                 >
