@@ -306,12 +306,16 @@ const RecommendationCard = ({
                 <button
                   onClick={prevImg}
                   className="p-1 rounded-full bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 pointer-events-auto"
+                  aria-label="Previous image"
+                  title="Previous image"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button
                   onClick={nextImg}
                   className="p-1 rounded-full bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 pointer-events-auto"
+                  aria-label="Next image"
+                  title="Next image"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -796,6 +800,7 @@ export default function ChatInterface() {
             onClick={toggleRecording}
             className={`p-3 rounded-full transition-all ${isRecording ? "bg-destructive text-destructive-foreground animate-pulse-soft shadow-lg shadow-destructive/30" : "bg-white text-muted-foreground hover:bg-gray-50 hover:text-foreground clay-inset"}`}
             title={isRecording ? "Stop recording" : "Start Voice Transcription"}
+            aria-label={isRecording ? "Stop recording" : "Start Voice Transcription"}
           >
             {isRecording ? <MicOff className="w-5 h-5" /> : <Mic className="w-5 h-5" />}
           </button>
@@ -810,6 +815,8 @@ export default function ChatInterface() {
             onClick={handleSendMessage}
             disabled={!input.trim()}
             className="clay-button p-3 rounded-full disabled:opacity-40 disabled:shadow-none disabled:transform-none shadow-md shadow-primary/20"
+            aria-label="Send message"
+            title="Send message"
           >
             <Send className="w-5 h-5 ml-0.5" />
           </button>
