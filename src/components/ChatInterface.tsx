@@ -19,7 +19,8 @@ const ImageLightbox = ({ url, onClose }: { url: string; onClose: () => void }) =
       className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-md flex items-center justify-center p-4 md:p-12 cursor-zoom-out"
     >
       <motion.button
-        className="absolute top-6 right-6 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+        aria-label="Close image"
+        className="absolute top-6 right-6 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors focus-visible:ring-2"
         onClick={onClose}
       >
         <X className="w-6 h-6" />
@@ -304,14 +305,16 @@ const RecommendationCard = ({
             {!showMap && images.length > 1 && (
               <div className="absolute inset-0 flex items-center justify-between px-1 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
                 <button
+                  aria-label="Previous image"
                   onClick={prevImg}
-                  className="p-1 rounded-full bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 pointer-events-auto"
+                  className="p-1 rounded-full bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 pointer-events-auto focus-visible:ring-2"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button
+                  aria-label="Next image"
                   onClick={nextImg}
-                  className="p-1 rounded-full bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 pointer-events-auto"
+                  className="p-1 rounded-full bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 pointer-events-auto focus-visible:ring-2"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -334,11 +337,12 @@ const RecommendationCard = ({
 
         {/* Toggle Button Overlay */}
         <button
+          aria-label={showMap ? "Show Photo" : "Show Map"}
           onClick={(e) => {
             e.stopPropagation();
             setShowMap(!showMap);
           }}
-          className="absolute top-1.5 left-1.5 p-1.5 rounded-lg bg-black/40 backdrop-blur-sm text-white border border-white/20 hover:bg-black/60 transition-all z-20"
+          className="absolute top-1.5 left-1.5 p-1.5 rounded-lg bg-black/40 backdrop-blur-sm text-white border border-white/20 hover:bg-black/60 transition-all z-20 focus-visible:ring-2"
           title={showMap ? "Show Photo" : "Show Map"}
         >
           {showMap ? <ImageIcon className="w-3.5 h-3.5" /> : <MapIcon className="w-3.5 h-3.5" />}
@@ -666,8 +670,9 @@ export default function ChatInterface() {
         <div className="flex items-center gap-2">
           {/* Clear Chat button */}
           <button
+            aria-label="Clear chat history"
             onClick={clearChat}
-            className="p-2.5 rounded-2xl clay-card-sm flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-red-500 hover:bg-red-50 transition-all"
+            className="p-2.5 rounded-2xl clay-card-sm flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-red-500 hover:bg-red-50 transition-all focus-visible:ring-2"
             title="Clear chat history"
           >
             <Trash2 className="w-3.5 h-3.5" />
@@ -793,8 +798,9 @@ export default function ChatInterface() {
       <div className="p-3">
         <div className="clay-card p-2 rounded-full flex items-center gap-3 bg-white/80 backdrop-blur-md border border-white/60">
           <button
+            aria-label={isRecording ? "Stop recording" : "Start Voice Transcription"}
             onClick={toggleRecording}
-            className={`p-3 rounded-full transition-all ${isRecording ? "bg-destructive text-destructive-foreground animate-pulse-soft shadow-lg shadow-destructive/30" : "bg-white text-muted-foreground hover:bg-gray-50 hover:text-foreground clay-inset"}`}
+            className={`p-3 rounded-full transition-all ${isRecording ? "bg-destructive text-destructive-foreground animate-pulse-soft shadow-lg shadow-destructive/30" : "bg-white text-muted-foreground hover:bg-gray-50 hover:text-foreground clay-inset"} focus-visible:ring-2`}
             title={isRecording ? "Stop recording" : "Start Voice Transcription"}
           >
             {isRecording ? <MicOff className="w-5 h-5" /> : <Mic className="w-5 h-5" />}
@@ -807,9 +813,10 @@ export default function ChatInterface() {
             className="flex-1 bg-transparent text-[15px] font-medium text-foreground placeholder:text-muted-foreground/70 outline-none px-2"
           />
           <button
+            aria-label="Send message"
             onClick={handleSendMessage}
             disabled={!input.trim()}
-            className="clay-button p-3 rounded-full disabled:opacity-40 disabled:shadow-none disabled:transform-none shadow-md shadow-primary/20"
+            className="clay-button p-3 rounded-full disabled:opacity-40 disabled:shadow-none disabled:transform-none shadow-md shadow-primary/20 focus-visible:ring-2"
           >
             <Send className="w-5 h-5 ml-0.5" />
           </button>
