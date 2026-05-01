@@ -1,0 +1,3 @@
+## 2026-05-01 - Missing ARIA Labels on Icon-Only Buttons
+**Learning:** Found multiple instances across the app (ChatInterface, BookingPanel, ItineraryPanel) where icon-only buttons lacked ARIA labels. Even when a `title` attribute is present, it's not consistently read by all screen readers and is insufficient for complete accessibility, resulting in silent/unclear interactive elements.
+**Action:** When adding new interactive components, especially icon-only buttons like those from lucide-react, always pair them with an explicit `aria-label` attribute. Do not rely solely on `title` tooltips for screen reader accessibility.
