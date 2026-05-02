@@ -1,0 +1,3 @@
+## 2024-05-18 - Missing ARIA labels on dynamic Chat components
+**Learning:** Icon-only navigation buttons within dynamic and interactive overlays (like photo galleries and message senders) often overlook critical `aria-label` attributes for accessibility. Specifically, inline controls embedded within UI components that rely on icons to convey intent (e.g., ChevronLeft, Send) are frequently missed during routine accessibility sweeps.
+**Action:** Always verify `aria-label` is present when implementing or reviewing new UI components featuring inline icon-only controls, particularly within interactive components and overlays.
