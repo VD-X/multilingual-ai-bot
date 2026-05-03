@@ -305,12 +305,14 @@ const RecommendationCard = ({
               <div className="absolute inset-0 flex items-center justify-between px-1 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
                 <button
                   onClick={prevImg}
+                  aria-label="Previous image"
                   className="p-1 rounded-full bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 pointer-events-auto"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button
                   onClick={nextImg}
+                  aria-label="Next image"
                   className="p-1 rounded-full bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 pointer-events-auto"
                 >
                   <ChevronRight className="w-4 h-4" />
@@ -340,6 +342,7 @@ const RecommendationCard = ({
           }}
           className="absolute top-1.5 left-1.5 p-1.5 rounded-lg bg-black/40 backdrop-blur-sm text-white border border-white/20 hover:bg-black/60 transition-all z-20"
           title={showMap ? "Show Photo" : "Show Map"}
+          aria-label={showMap ? "Show Photo" : "Show Map"}
         >
           {showMap ? <ImageIcon className="w-3.5 h-3.5" /> : <MapIcon className="w-3.5 h-3.5" />}
         </button>
@@ -809,6 +812,7 @@ export default function ChatInterface() {
           <button
             onClick={handleSendMessage}
             disabled={!input.trim()}
+            aria-label="Send message"
             className="clay-button p-3 rounded-full disabled:opacity-40 disabled:shadow-none disabled:transform-none shadow-md shadow-primary/20"
           >
             <Send className="w-5 h-5 ml-0.5" />
