@@ -1,0 +1,3 @@
+## 2024-05-24 - Missing ARIA labels on circular action buttons
+**Learning:** The application's design system relies heavily on circular icon-only buttons (e.g., using `rounded-full` and Lucide icons like Send, Mic, Trash, X) for key interactions across main panels (Chat, Booking, Itinerary), but consistently omits screen-reader accessible names, creating a systematic accessibility issue pattern.
+**Action:** Always include explicit `aria-label` attributes on all icon-only buttons (especially those styled with `rounded-full`) to ensure primary interactive elements are accessible to screen readers.

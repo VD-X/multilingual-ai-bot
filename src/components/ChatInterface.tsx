@@ -19,6 +19,7 @@ const ImageLightbox = ({ url, onClose }: { url: string; onClose: () => void }) =
       className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-md flex items-center justify-center p-4 md:p-12 cursor-zoom-out"
     >
       <motion.button
+        aria-label="Close lightbox"
         className="absolute top-6 right-6 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
         onClick={onClose}
       >
@@ -793,6 +794,7 @@ export default function ChatInterface() {
       <div className="p-3">
         <div className="clay-card p-2 rounded-full flex items-center gap-3 bg-white/80 backdrop-blur-md border border-white/60">
           <button
+            aria-label={isRecording ? "Stop recording" : "Start Voice Transcription"}
             onClick={toggleRecording}
             className={`p-3 rounded-full transition-all ${isRecording ? "bg-destructive text-destructive-foreground animate-pulse-soft shadow-lg shadow-destructive/30" : "bg-white text-muted-foreground hover:bg-gray-50 hover:text-foreground clay-inset"}`}
             title={isRecording ? "Stop recording" : "Start Voice Transcription"}
@@ -807,6 +809,7 @@ export default function ChatInterface() {
             className="flex-1 bg-transparent text-[15px] font-medium text-foreground placeholder:text-muted-foreground/70 outline-none px-2"
           />
           <button
+            aria-label="Send message"
             onClick={handleSendMessage}
             disabled={!input.trim()}
             className="clay-button p-3 rounded-full disabled:opacity-40 disabled:shadow-none disabled:transform-none shadow-md shadow-primary/20"
