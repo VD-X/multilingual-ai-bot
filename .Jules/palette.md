@@ -1,0 +1,3 @@
+## 2024-03-24 - Icon-only buttons lacking ARIA labels
+**Learning:** In the `ChatInterface.tsx` and `BookingPanel.tsx` components, icon-only buttons (like location map toggles, gallery navigation, clear chat, and trash icons) were missing accessible names. Without these labels, screen reader users would hear unhelpful announcements like "button" instead of clear descriptions of the action. This is a common pattern in this design system where `lucide-react` icons are used inside `button` elements styled with `rounded-full` or similar classes.
+**Action:** When adding or modifying icon-only interactive elements, ensure an `aria-label` attribute is always provided to explicitly describe the button's action.
