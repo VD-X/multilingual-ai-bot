@@ -794,6 +794,7 @@ export default function ChatInterface() {
         <div className="clay-card p-2 rounded-full flex items-center gap-3 bg-white/80 backdrop-blur-md border border-white/60">
           <button
             onClick={toggleRecording}
+            aria-label={isRecording ? "Stop recording" : "Start Voice Transcription"}
             className={`p-3 rounded-full transition-all ${isRecording ? "bg-destructive text-destructive-foreground animate-pulse-soft shadow-lg shadow-destructive/30" : "bg-white text-muted-foreground hover:bg-gray-50 hover:text-foreground clay-inset"}`}
             title={isRecording ? "Stop recording" : "Start Voice Transcription"}
           >
@@ -808,6 +809,7 @@ export default function ChatInterface() {
           />
           <button
             onClick={handleSendMessage}
+            aria-label="Send message"
             disabled={!input.trim()}
             className="clay-button p-3 rounded-full disabled:opacity-40 disabled:shadow-none disabled:transform-none shadow-md shadow-primary/20"
           >
