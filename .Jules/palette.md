@@ -1,0 +1,3 @@
+## 2024-05-18 - Icon-Only Button Accessibility Pattern
+**Learning:** This design system heavily relies on circular icon-only buttons (e.g., `rounded-full` with Lucide React icons) for core interactions like sending messages, toggling voice recording, clearing chat, and image gallery navigation. These lack inherent textual meaning for screen readers.
+**Action:** When adding or reviewing icon-only buttons, consistently apply descriptive `aria-label` or `title` attributes (if `title` behaves well enough as an accessible name, though `aria-label` is preferred) to ensure accessibility without breaking the minimalist visual layout.
