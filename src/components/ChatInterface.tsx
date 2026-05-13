@@ -304,12 +304,14 @@ const RecommendationCard = ({
             {!showMap && images.length > 1 && (
               <div className="absolute inset-0 flex items-center justify-between px-1 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
                 <button
+                  aria-label="Previous image"
                   onClick={prevImg}
                   className="p-1 rounded-full bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 pointer-events-auto"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button
+                  aria-label="Next image"
                   onClick={nextImg}
                   className="p-1 rounded-full bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 pointer-events-auto"
                 >
@@ -334,6 +336,7 @@ const RecommendationCard = ({
 
         {/* Toggle Button Overlay */}
         <button
+          aria-label={showMap ? "Show Photo" : "Show Map"}
           onClick={(e) => {
             e.stopPropagation();
             setShowMap(!showMap);
@@ -793,6 +796,7 @@ export default function ChatInterface() {
       <div className="p-3">
         <div className="clay-card p-2 rounded-full flex items-center gap-3 bg-white/80 backdrop-blur-md border border-white/60">
           <button
+            aria-label={isRecording ? "Stop recording" : "Start Voice Transcription"}
             onClick={toggleRecording}
             className={`p-3 rounded-full transition-all ${isRecording ? "bg-destructive text-destructive-foreground animate-pulse-soft shadow-lg shadow-destructive/30" : "bg-white text-muted-foreground hover:bg-gray-50 hover:text-foreground clay-inset"}`}
             title={isRecording ? "Stop recording" : "Start Voice Transcription"}
@@ -807,6 +811,7 @@ export default function ChatInterface() {
             className="flex-1 bg-transparent text-[15px] font-medium text-foreground placeholder:text-muted-foreground/70 outline-none px-2"
           />
           <button
+            aria-label="Send message"
             onClick={handleSendMessage}
             disabled={!input.trim()}
             className="clay-button p-3 rounded-full disabled:opacity-40 disabled:shadow-none disabled:transform-none shadow-md shadow-primary/20"
