@@ -338,6 +338,7 @@ const RecommendationCard = ({
             e.stopPropagation();
             setShowMap(!showMap);
           }}
+          aria-label={showMap ? "Show Photo" : "Show Map"}
           className="absolute top-1.5 left-1.5 p-1.5 rounded-lg bg-black/40 backdrop-blur-sm text-white border border-white/20 hover:bg-black/60 transition-all z-20"
           title={showMap ? "Show Photo" : "Show Map"}
         >
@@ -667,6 +668,7 @@ export default function ChatInterface() {
           {/* Clear Chat button */}
           <button
             onClick={clearChat}
+            aria-label="Clear chat history"
             className="p-2.5 rounded-2xl clay-card-sm flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-red-500 hover:bg-red-50 transition-all"
             title="Clear chat history"
           >
@@ -794,6 +796,7 @@ export default function ChatInterface() {
         <div className="clay-card p-2 rounded-full flex items-center gap-3 bg-white/80 backdrop-blur-md border border-white/60">
           <button
             onClick={toggleRecording}
+            aria-label={isRecording ? "Stop recording" : "Start Voice Transcription"}
             className={`p-3 rounded-full transition-all ${isRecording ? "bg-destructive text-destructive-foreground animate-pulse-soft shadow-lg shadow-destructive/30" : "bg-white text-muted-foreground hover:bg-gray-50 hover:text-foreground clay-inset"}`}
             title={isRecording ? "Stop recording" : "Start Voice Transcription"}
           >
@@ -809,6 +812,7 @@ export default function ChatInterface() {
           <button
             onClick={handleSendMessage}
             disabled={!input.trim()}
+            aria-label="Send message"
             className="clay-button p-3 rounded-full disabled:opacity-40 disabled:shadow-none disabled:transform-none shadow-md shadow-primary/20"
           >
             <Send className="w-5 h-5 ml-0.5" />
