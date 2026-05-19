@@ -21,6 +21,7 @@ const ImageLightbox = ({ url, onClose }: { url: string; onClose: () => void }) =
       <motion.button
         className="absolute top-6 right-6 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
         onClick={onClose}
+        aria-label="Close image"
       >
         <X className="w-6 h-6" />
       </motion.button>
@@ -306,12 +307,14 @@ const RecommendationCard = ({
                 <button
                   onClick={prevImg}
                   className="p-1 rounded-full bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 pointer-events-auto"
+                  aria-label="Previous image"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button
                   onClick={nextImg}
                   className="p-1 rounded-full bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 pointer-events-auto"
+                  aria-label="Next image"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
