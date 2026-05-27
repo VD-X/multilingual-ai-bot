@@ -1,0 +1,3 @@
+## 2024-05-18 - Icon-Only Button Accessibility Pattern
+**Learning:** In `ChatInterface.tsx` and `ItineraryPanel.tsx`, several icon-only buttons (like those for map toggles, recording, clearing chat/itinerary, and carousel navigation) rely solely on the `title` attribute for tooltips, but lack explicit `aria-label` attributes for screen reader accessibility. The application uses these heavily for interactions.
+**Action:** Always ensure icon-only buttons, especially circular ones styled with `rounded-full` or `rounded-lg`, have a descriptive `aria-label` attribute in addition to any visual hints.
