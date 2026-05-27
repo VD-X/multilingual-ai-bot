@@ -1,0 +1,3 @@
+## 2026-05-27 - Missing ARIA Labels on Icon-Only Actions
+**Learning:** Icon-only buttons using Lucide React icons (like Trash2, Mic, ImageIcon, etc.) lack `aria-label` attributes, making their purpose invisible to screen reader users despite having visual titles or tooltips. This is a common accessibility omission in React components using icon libraries.
+**Action:** When implementing or reviewing icon-only buttons, systematically ensure an `aria-label` is present that clearly describes the action, rather than relying solely on the `title` attribute which is often insufficient for accessibility.
