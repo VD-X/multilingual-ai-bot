@@ -810,6 +810,8 @@ export default function ChatInterface() {
             onClick={handleSendMessage}
             disabled={!input.trim()}
             className="clay-button p-3 rounded-full disabled:opacity-40 disabled:shadow-none disabled:transform-none shadow-md shadow-primary/20"
+            aria-label="Send message"
+            title="Send message"
           >
             <Send className="w-5 h-5 ml-0.5" />
           </button>
