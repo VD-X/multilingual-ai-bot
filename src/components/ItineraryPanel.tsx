@@ -271,6 +271,7 @@ export default function ItineraryPanel() {
           onClick={clearPlan}
           className="p-2 rounded-full hover:bg-red-50 text-muted-foreground hover:text-red-500 transition-colors"
           title="Clear itinerary"
+          aria-label="Clear itinerary"
         >
           <Trash2 className="w-4 h-4" />
         </button>

@@ -1,0 +1,3 @@
+## 2024-05-18 - Missing ARIA Labels on Icon-only Buttons
+**Learning:** Found several icon-only buttons across multiple components (ChatInterface, BookingPanel, NearbyPlaces, ItineraryPanel, MapComponent, RideTrackingMap) missing `aria-label` attributes, preventing screen readers from understanding their purpose. In a design system heavily relying on `lucide-react` icons inside `rounded-full` buttons, explicitly setting `aria-label` alongside the `title` attribute is critical for accessibility.
+**Action:** Always verify icon-only buttons include `aria-label` attributes to explain their action to visually impaired users.
