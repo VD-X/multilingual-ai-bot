@@ -796,6 +796,7 @@ export default function ChatInterface() {
             onClick={toggleRecording}
             className={`p-3 rounded-full transition-all ${isRecording ? "bg-destructive text-destructive-foreground animate-pulse-soft shadow-lg shadow-destructive/30" : "bg-white text-muted-foreground hover:bg-gray-50 hover:text-foreground clay-inset"}`}
             title={isRecording ? "Stop recording" : "Start Voice Transcription"}
+            aria-label={isRecording ? "Stop recording" : "Start Voice Transcription"}
           >
             {isRecording ? <MicOff className="w-5 h-5" /> : <Mic className="w-5 h-5" />}
           </button>
@@ -804,12 +805,15 @@ export default function ChatInterface() {
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleSendMessage()}
             placeholder="Type your message or tap the mic..."
+            aria-label="Message input"
             className="flex-1 bg-transparent text-[15px] font-medium text-foreground placeholder:text-muted-foreground/70 outline-none px-2"
           />
           <button
             onClick={handleSendMessage}
             disabled={!input.trim()}
             className="clay-button p-3 rounded-full disabled:opacity-40 disabled:shadow-none disabled:transform-none shadow-md shadow-primary/20"
+            title="Send message"
+            aria-label="Send message"
           >
             <Send className="w-5 h-5 ml-0.5" />
           </button>
