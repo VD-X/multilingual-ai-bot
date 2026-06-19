@@ -1,0 +1,3 @@
+## 2024-06-19 - Accessible Icon Buttons
+**Learning:** Circular icon-only buttons (styled with rounded-full and lucide-react icons) are frequently used across the application's design system but lack explicit aria-labels and native tooltips, creating significant accessibility barriers for screen reader users and sighted users relying on visual tooltips.
+**Action:** Always include both an aria-label for screen readers and a title attribute to provide a native visual tooltip for sighted users when adding or modifying icon-only buttons. Ensure focus visible styles (focus-visible:ring-2) are applied for keyboard navigation.
