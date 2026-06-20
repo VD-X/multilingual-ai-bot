@@ -269,7 +269,8 @@ export default function ItineraryPanel() {
         </div>
         <button
           onClick={clearPlan}
-          className="p-2 rounded-full hover:bg-red-50 text-muted-foreground hover:text-red-500 transition-colors"
+          aria-label="Clear itinerary"
+          className="p-2 rounded-full hover:bg-red-50 text-muted-foreground hover:text-red-500 transition-colors focus-visible:ring-2 focus-visible:ring-red-500"
           title="Clear itinerary"
         >
           <Trash2 className="w-4 h-4" />
