@@ -305,13 +305,17 @@ const RecommendationCard = ({
               <div className="absolute inset-0 flex items-center justify-between px-1 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
                 <button
                   onClick={prevImg}
-                  className="p-1 rounded-full bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 pointer-events-auto"
+                  aria-label="Previous image"
+                  title="Previous image"
+                  className="p-1 rounded-full bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 pointer-events-auto focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button
                   onClick={nextImg}
-                  className="p-1 rounded-full bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 pointer-events-auto"
+                  aria-label="Next image"
+                  title="Next image"
+                  className="p-1 rounded-full bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 pointer-events-auto focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
