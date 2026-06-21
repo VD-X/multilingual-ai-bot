@@ -305,12 +305,16 @@ const RecommendationCard = ({
               <div className="absolute inset-0 flex items-center justify-between px-1 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
                 <button
                   onClick={prevImg}
+                  aria-label="Previous image"
+                  title="Previous image"
                   className="p-1 rounded-full bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 pointer-events-auto"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button
                   onClick={nextImg}
+                  aria-label="Next image"
+                  title="Next image"
                   className="p-1 rounded-full bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 pointer-events-auto"
                 >
                   <ChevronRight className="w-4 h-4" />
@@ -667,6 +671,7 @@ export default function ChatInterface() {
           {/* Clear Chat button */}
           <button
             onClick={clearChat}
+            aria-label="Clear chat history"
             className="p-2.5 rounded-2xl clay-card-sm flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-red-500 hover:bg-red-50 transition-all"
             title="Clear chat history"
           >
@@ -794,6 +799,7 @@ export default function ChatInterface() {
         <div className="clay-card p-2 rounded-full flex items-center gap-3 bg-white/80 backdrop-blur-md border border-white/60">
           <button
             onClick={toggleRecording}
+            aria-label={isRecording ? "Stop recording" : "Start Voice Transcription"}
             className={`p-3 rounded-full transition-all ${isRecording ? "bg-destructive text-destructive-foreground animate-pulse-soft shadow-lg shadow-destructive/30" : "bg-white text-muted-foreground hover:bg-gray-50 hover:text-foreground clay-inset"}`}
             title={isRecording ? "Stop recording" : "Start Voice Transcription"}
           >
@@ -809,6 +815,8 @@ export default function ChatInterface() {
           <button
             onClick={handleSendMessage}
             disabled={!input.trim()}
+            aria-label="Send message"
+            title="Send message"
             className="clay-button p-3 rounded-full disabled:opacity-40 disabled:shadow-none disabled:transform-none shadow-md shadow-primary/20"
           >
             <Send className="w-5 h-5 ml-0.5" />
