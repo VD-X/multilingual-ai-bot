@@ -276,7 +276,9 @@ export default function BookingPanel() {
                         </div>
                         <button
                           onClick={(e) => { e.stopPropagation(); removeBooking(booking.id); }}
-                          className="p-2 rounded-full hover:bg-red-100 text-muted-foreground hover:text-red-500 transition-colors flex-shrink-0"
+                          className="p-2 rounded-full hover:bg-red-100 text-muted-foreground hover:text-red-500 transition-colors flex-shrink-0 focus-visible:ring-2 focus-visible:ring-red-500"
+                          aria-label="Delete booking"
+                          title="Delete booking"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
