@@ -1,0 +1,3 @@
+## 2026-06-28 - Adding ARIA labels to circular icon-only buttons
+**Learning:** The application uses many custom circular icon-only buttons (styled with `p-3 rounded-full`, `bg-white/10`, etc) particularly in `ChatInterface.tsx` (e.g. mic recording, send message, clear chat, lightbox close, image carousel arrows). Because these buttons lack inner text, screen readers cannot properly announce their function, which creates a critical accessibility blocker.
+**Action:** Always add explicit `aria-label` attributes and/or `title` attributes to icon-only buttons that are styled with raw HTML `<button>` and `lucide-react` icons to ensure screen reader compatibility without altering the visual design.

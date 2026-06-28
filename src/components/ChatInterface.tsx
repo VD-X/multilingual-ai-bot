@@ -21,6 +21,8 @@ const ImageLightbox = ({ url, onClose }: { url: string; onClose: () => void }) =
       <motion.button
         className="absolute top-6 right-6 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
         onClick={onClose}
+        aria-label="Close image"
+        title="Close image"
       >
         <X className="w-6 h-6" />
       </motion.button>
@@ -306,12 +308,16 @@ const RecommendationCard = ({
                 <button
                   onClick={prevImg}
                   className="p-1 rounded-full bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 pointer-events-auto"
+                  aria-label="Previous image"
+                  title="Previous image"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button
                   onClick={nextImg}
                   className="p-1 rounded-full bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 pointer-events-auto"
+                  aria-label="Next image"
+                  title="Next image"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -339,6 +345,7 @@ const RecommendationCard = ({
             setShowMap(!showMap);
           }}
           className="absolute top-1.5 left-1.5 p-1.5 rounded-lg bg-black/40 backdrop-blur-sm text-white border border-white/20 hover:bg-black/60 transition-all z-20"
+          aria-label={showMap ? "Show Photo" : "Show Map"}
           title={showMap ? "Show Photo" : "Show Map"}
         >
           {showMap ? <ImageIcon className="w-3.5 h-3.5" /> : <MapIcon className="w-3.5 h-3.5" />}
@@ -810,6 +817,8 @@ export default function ChatInterface() {
             onClick={handleSendMessage}
             disabled={!input.trim()}
             className="clay-button p-3 rounded-full disabled:opacity-40 disabled:shadow-none disabled:transform-none shadow-md shadow-primary/20"
+            aria-label="Send message"
+            title="Send message"
           >
             <Send className="w-5 h-5 ml-0.5" />
           </button>
