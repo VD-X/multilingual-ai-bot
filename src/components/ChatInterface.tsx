@@ -305,13 +305,17 @@ const RecommendationCard = ({
               <div className="absolute inset-0 flex items-center justify-between px-1 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
                 <button
                   onClick={prevImg}
-                  className="p-1 rounded-full bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 pointer-events-auto"
+                  className="p-1 rounded-full bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 pointer-events-auto focus-visible:ring-2 focus-visible:ring-white outline-none"
+                  aria-label="Previous image"
+                  title="Previous image"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button
                   onClick={nextImg}
-                  className="p-1 rounded-full bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 pointer-events-auto"
+                  className="p-1 rounded-full bg-black/30 backdrop-blur-sm text-white hover:bg-black/50 pointer-events-auto focus-visible:ring-2 focus-visible:ring-white outline-none"
+                  aria-label="Next image"
+                  title="Next image"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -338,8 +342,9 @@ const RecommendationCard = ({
             e.stopPropagation();
             setShowMap(!showMap);
           }}
-          className="absolute top-1.5 left-1.5 p-1.5 rounded-lg bg-black/40 backdrop-blur-sm text-white border border-white/20 hover:bg-black/60 transition-all z-20"
+          className="absolute top-1.5 left-1.5 p-1.5 rounded-lg bg-black/40 backdrop-blur-sm text-white border border-white/20 hover:bg-black/60 transition-all z-20 focus-visible:ring-2 focus-visible:ring-white outline-none"
           title={showMap ? "Show Photo" : "Show Map"}
+          aria-label={showMap ? "Show Photo" : "Show Map"}
         >
           {showMap ? <ImageIcon className="w-3.5 h-3.5" /> : <MapIcon className="w-3.5 h-3.5" />}
         </button>
@@ -794,8 +799,9 @@ export default function ChatInterface() {
         <div className="clay-card p-2 rounded-full flex items-center gap-3 bg-white/80 backdrop-blur-md border border-white/60">
           <button
             onClick={toggleRecording}
-            className={`p-3 rounded-full transition-all ${isRecording ? "bg-destructive text-destructive-foreground animate-pulse-soft shadow-lg shadow-destructive/30" : "bg-white text-muted-foreground hover:bg-gray-50 hover:text-foreground clay-inset"}`}
+            className={`p-3 rounded-full transition-all focus-visible:ring-2 focus-visible:ring-primary outline-none ${isRecording ? "bg-destructive text-destructive-foreground animate-pulse-soft shadow-lg shadow-destructive/30" : "bg-white text-muted-foreground hover:bg-gray-50 hover:text-foreground clay-inset"}`}
             title={isRecording ? "Stop recording" : "Start Voice Transcription"}
+            aria-label={isRecording ? "Stop recording" : "Start Voice Transcription"}
           >
             {isRecording ? <MicOff className="w-5 h-5" /> : <Mic className="w-5 h-5" />}
           </button>
@@ -809,7 +815,9 @@ export default function ChatInterface() {
           <button
             onClick={handleSendMessage}
             disabled={!input.trim()}
-            className="clay-button p-3 rounded-full disabled:opacity-40 disabled:shadow-none disabled:transform-none shadow-md shadow-primary/20"
+            className="clay-button p-3 rounded-full disabled:opacity-40 disabled:shadow-none disabled:transform-none shadow-md shadow-primary/20 focus-visible:ring-2 focus-visible:ring-primary outline-none"
+            aria-label="Send message"
+            title={!input.trim() ? "Type a message to send" : "Send message"}
           >
             <Send className="w-5 h-5 ml-0.5" />
           </button>
